@@ -67,7 +67,7 @@ type KmeshTcMarkEncryptCompatSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshTcMarkEncryptCompatProgramSpecs struct {
-	TcMarkEncrypt *ebpf.ProgramSpec `ebpf:"tc_mark_encrypt"`
+	TcMarkEncrypt *ebpf.ProgramSpec `ebpf:"kmesh_tc_mark_encrypt"`
 }
 
 // KmeshTcMarkEncryptCompatMapSpecs contains maps before they are loaded into the kernel.
@@ -130,7 +130,7 @@ type KmeshTcMarkEncryptCompatVariables struct {
 //
 // It can be passed to LoadKmeshTcMarkEncryptCompatObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshTcMarkEncryptCompatPrograms struct {
-	TcMarkEncrypt *ebpf.Program `ebpf:"tc_mark_encrypt"`
+	TcMarkEncrypt *ebpf.Program `ebpf:"kmesh_tc_mark_encrypt"`
 }
 
 func (p *KmeshTcMarkEncryptCompatPrograms) Close() error {

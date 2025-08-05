@@ -10,7 +10,7 @@
 #if KMESH_ENABLE_HTTP
 
 SEC("sockops")
-int sockops_prog(struct bpf_sock_ops *skops)
+int kmesh_sockops_prog(struct bpf_sock_ops *skops)
 {
 #define BPF_CONSTRUCT_PTR(low_32, high_32) (unsigned long long)(((unsigned long long)(high_32) << 32) + (low_32))
     struct bpf_mem_ptr *msg = NULL;

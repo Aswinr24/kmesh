@@ -13,7 +13,7 @@ struct {
 } entry_call_map SEC(".maps") = {
     .values =
         {
-            [0] = &xdp_authz,
+            [0] = &kmesh_xdp_authz,
         },
 };
 

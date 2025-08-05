@@ -98,8 +98,8 @@ type KmeshCgroupSockWorkloadSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshCgroupSockWorkloadProgramSpecs struct {
-	CgroupConnect4Prog *ebpf.ProgramSpec `ebpf:"cgroup_connect4_prog"`
-	CgroupConnect6Prog *ebpf.ProgramSpec `ebpf:"cgroup_connect6_prog"`
+	CgroupConnect4Prog *ebpf.ProgramSpec `ebpf:"kmesh_cgroup_connect4_prog"`
+	CgroupConnect6Prog *ebpf.ProgramSpec `ebpf:"kmesh_cgroup_connect6_prog"`
 }
 
 // KmeshCgroupSockWorkloadMapSpecs contains maps before they are loaded into the kernel.
@@ -215,8 +215,8 @@ type KmeshCgroupSockWorkloadVariables struct {
 //
 // It can be passed to LoadKmeshCgroupSockWorkloadObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshCgroupSockWorkloadPrograms struct {
-	CgroupConnect4Prog *ebpf.Program `ebpf:"cgroup_connect4_prog"`
-	CgroupConnect6Prog *ebpf.Program `ebpf:"cgroup_connect6_prog"`
+	CgroupConnect4Prog *ebpf.Program `ebpf:"kmesh_cgroup_connect4_prog"`
+	CgroupConnect6Prog *ebpf.Program `ebpf:"kmesh_cgroup_connect6_prog"`
 }
 
 func (p *KmeshCgroupSockWorkloadPrograms) Close() error {

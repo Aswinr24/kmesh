@@ -8,7 +8,7 @@
 
 // run at node nic and mark traffic need to decryption
 SEC("tc_ingress")
-int tc_mark_decrypt(struct __sk_buff *ctx)
+int kmesh_tc_mark_decrypt(struct __sk_buff *ctx)
 {
     struct nodeinfo *nodeinfo;
     struct tc_info info = {0};

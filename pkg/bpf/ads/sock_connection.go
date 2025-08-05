@@ -92,7 +92,7 @@ func (sc *BpfSockConn) Load() error {
 		return err
 	}
 
-	prog := spec.Programs["cgroup_connect4_prog"]
+	prog := spec.Programs["kmesh_cgroup_connect4_prog"]
 	sc.Info.Type = prog.Type
 	sc.Info.AttachType = prog.AttachType
 

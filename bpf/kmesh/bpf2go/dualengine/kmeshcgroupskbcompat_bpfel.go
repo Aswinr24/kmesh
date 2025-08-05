@@ -98,8 +98,8 @@ type KmeshCgroupSkbCompatSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshCgroupSkbCompatProgramSpecs struct {
-	CgroupSkbEgressProg  *ebpf.ProgramSpec `ebpf:"cgroup_skb_egress_prog"`
-	CgroupSkbIngressProg *ebpf.ProgramSpec `ebpf:"cgroup_skb_ingress_prog"`
+	CgroupSkbEgressProg  *ebpf.ProgramSpec `ebpf:"kmesh_cgroup_skb_egress_prog"`
+	CgroupSkbIngressProg *ebpf.ProgramSpec `ebpf:"kmesh_cgroup_skb_ingress_prog"`
 }
 
 // KmeshCgroupSkbCompatMapSpecs contains maps before they are loaded into the kernel.
@@ -211,8 +211,8 @@ type KmeshCgroupSkbCompatVariables struct {
 //
 // It can be passed to LoadKmeshCgroupSkbCompatObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshCgroupSkbCompatPrograms struct {
-	CgroupSkbEgressProg  *ebpf.Program `ebpf:"cgroup_skb_egress_prog"`
-	CgroupSkbIngressProg *ebpf.Program `ebpf:"cgroup_skb_ingress_prog"`
+	CgroupSkbEgressProg  *ebpf.Program `ebpf:"kmesh_cgroup_skb_egress_prog"`
+	CgroupSkbIngressProg *ebpf.Program `ebpf:"kmesh_cgroup_skb_ingress_prog"`
 }
 
 func (p *KmeshCgroupSkbCompatPrograms) Close() error {

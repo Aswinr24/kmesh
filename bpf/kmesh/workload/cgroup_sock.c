@@ -86,7 +86,7 @@ static inline int set_original_dst_info(struct kmesh_context *kmesh_ctx)
 }
 
 SEC("cgroup/connect4")
-int cgroup_connect4_prog(struct bpf_sock_addr *ctx)
+int kmesh_cgroup_connect4_prog(struct bpf_sock_addr *ctx)
 {
     struct kmesh_context kmesh_ctx = {0};
     kmesh_ctx.ctx = ctx;
@@ -125,7 +125,7 @@ int cgroup_connect4_prog(struct bpf_sock_addr *ctx)
 }
 
 SEC("cgroup/connect6")
-int cgroup_connect6_prog(struct bpf_sock_addr *ctx)
+int kmesh_cgroup_connect6_prog(struct bpf_sock_addr *ctx)
 {
     struct kmesh_context kmesh_ctx = {0};
     kmesh_ctx.ctx = ctx;

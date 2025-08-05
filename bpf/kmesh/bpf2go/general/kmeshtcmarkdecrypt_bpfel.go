@@ -67,7 +67,7 @@ type KmeshTcMarkDecryptSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshTcMarkDecryptProgramSpecs struct {
-	TcMarkDecrypt *ebpf.ProgramSpec `ebpf:"tc_mark_decrypt"`
+	TcMarkDecrypt *ebpf.ProgramSpec `ebpf:"kmesh_tc_mark_decrypt"`
 }
 
 // KmeshTcMarkDecryptMapSpecs contains maps before they are loaded into the kernel.
@@ -130,7 +130,7 @@ type KmeshTcMarkDecryptVariables struct {
 //
 // It can be passed to LoadKmeshTcMarkDecryptObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshTcMarkDecryptPrograms struct {
-	TcMarkDecrypt *ebpf.Program `ebpf:"tc_mark_decrypt"`
+	TcMarkDecrypt *ebpf.Program `ebpf:"kmesh_tc_mark_decrypt"`
 }
 
 func (p *KmeshTcMarkDecryptPrograms) Close() error {

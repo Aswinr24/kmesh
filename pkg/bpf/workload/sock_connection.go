@@ -93,7 +93,7 @@ func (sc *SockConnWorkload) LoadSockConn() error {
 	if err != nil {
 		return err
 	}
-	prog := spec.Programs["cgroup_connect4_prog"]
+	prog := spec.Programs["kmesh_cgroup_connect4_prog"]
 	sc.Info.Type = prog.Type
 	sc.Info.AttachType = prog.AttachType
 
@@ -104,7 +104,7 @@ func (sc *SockConnWorkload) LoadSockConn() error {
 		return err
 	}
 
-	prog = spec.Programs["cgroup_connect6_prog"]
+	prog = spec.Programs["kmesh_cgroup_connect6_prog"]
 	sc.Info6.Type = prog.Type
 	sc.Info6.AttachType = prog.AttachType
 

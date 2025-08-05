@@ -87,7 +87,7 @@ func testXDP(t *testing.T) {
 				{
 					name: "3_deny_policy_matched",
 					setupInUserSpace: func(t *testing.T, coll *ebpf.Collection) {
-						// xdp_authz(struct xdp_md *ctx) -tail call->
+						// kmesh_xdp_authz(struct xdp_md *ctx) -tail call->
 						// policies_check(struct xdp_md *ctx) -tail call->
 						// policy_check(struct xdp_md *ctx)
 						//   if(matched)
@@ -171,7 +171,7 @@ func testXDP(t *testing.T) {
 				{
 					name: "4_allow_policy_matched",
 					setupInUserSpace: func(t *testing.T, coll *ebpf.Collection) {
-						// xdp_authz(struct xdp_md *ctx) -tail call->
+						// kmesh_xdp_authz(struct xdp_md *ctx) -tail call->
 						// policies_check(struct xdp_md *ctx) -tail call->
 						// policy_check(struct xdp_md *ctx)
 						//   if(matched)
@@ -268,7 +268,7 @@ func workload_xdp_registerTailCall(t *testing.T, coll *ebpf.Collection) {
 	}
 	registerTailCall(t, coll, constants.XDPTailCallMap, constants.TailCallPoliciesCheck, "policies_check")
 	registerTailCall(t, coll, constants.XDPTailCallMap, constants.TailCallPolicyCheck, "policy_check")
-	registerTailCall(t, coll, constants.XDPTailCallMap, constants.TailCallAuthInUserSpace, "xdp_shutdown_in_userspace")
+	registerTailCall(t, coll, constants.XDPTailCallMap, constants.TailCallAuthInUserSpace, "kmesh_xdp_shutdown_in_userspace")
 }
 
 // workload_setMapsEnv prepares the BPF testing environment by configuring a BPF workload
@@ -690,7 +690,7 @@ func mount_cgroup2(t *testing.T, cgroupPath string) {
 }
 
 // load_bpf_2_cgroup loads an eBPF program from a specified object file and attaches it to the given cgroup path.
-// The function loads the eBPF collection into the kernel and specifically attaches the "sockops_prog" program
+// The function loads the eBPF collection into the kernel and specifically attaches the "kmesh_sockops_prog" program
 // from the collection to the cgroup.
 //
 // Parameters:
@@ -731,8 +731,8 @@ func load_bpf_2_cgroup(t *testing.T, objFilename string, cgroupPath string) (*eb
 
 	lk, err := link.AttachCgroup(link.CgroupOptions{
 		Path:    constants.Cgroup2Path,
-		Attach:  spec.Programs["sockops_prog"].AttachType,
-		Program: coll.Programs["sockops_prog"],
+		Attach:  spec.Programs["kmesh_sockops_prog"].AttachType,
+		Program: coll.Programs["kmesh_sockops_prog"],
 	})
 	if err != nil {
 		coll.Close()

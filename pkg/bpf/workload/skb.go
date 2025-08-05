@@ -98,10 +98,10 @@ func (cs *BpfCroupSkbWorkload) LoadCgroupSkb() error {
 		return err
 	}
 
-	progIn := spec.Programs["cgroup_skb_ingress_prog"]
+	progIn := spec.Programs["kmesh_cgroup_skb_ingress_prog"]
 	cs.Info.Type = progIn.Type
 	cs.Info.AttachType = progIn.AttachType
-	progEg := spec.Programs["cgroup_skb_egress_prog"]
+	progEg := spec.Programs["kmesh_cgroup_skb_egress_prog"]
 	cs.InfoEg.Type = progEg.Type
 	cs.InfoEg.AttachType = progEg.AttachType
 
@@ -120,8 +120,8 @@ func (cs *BpfCroupSkbWorkload) Attach() error {
 		Attach:  cs.InfoEg.AttachType,
 		Program: cs.KmeshCgroupSkbObjects.CgroupSkbEgressProg,
 	}
-	pinPathIn := filepath.Join(cs.Info.BpfFsPath, "cgroup_skb_ingress_prog")
-	pinPathEg := filepath.Join(cs.Info.BpfFsPath, "cgroup_skb_egress_prog")
+	pinPathIn := filepath.Join(cs.Info.BpfFsPath, "kmesh_cgroup_skb_ingress_prog")
+	pinPathEg := filepath.Join(cs.Info.BpfFsPath, "kmesh_cgroup_skb_egress_prog")
 	if restart.GetStartType() == restart.Restart {
 		if cs.Link, err = utils.BpfProgUpdate(pinPathIn, cgopt); err != nil {
 			return err

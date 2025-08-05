@@ -101,7 +101,7 @@ type KmeshCgroupSockSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshCgroupSockProgramSpecs struct {
-	CgroupConnect4Prog *ebpf.ProgramSpec `ebpf:"cgroup_connect4_prog"`
+	CgroupConnect4Prog *ebpf.ProgramSpec `ebpf:"kmesh_cgroup_connect4_prog"`
 	ClusterManager     *ebpf.ProgramSpec `ebpf:"cluster_manager"`
 	FilterChainManager *ebpf.ProgramSpec `ebpf:"filter_chain_manager"`
 	FilterManager      *ebpf.ProgramSpec `ebpf:"filter_manager"`
@@ -212,7 +212,7 @@ type KmeshCgroupSockVariables struct {
 //
 // It can be passed to LoadKmeshCgroupSockObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshCgroupSockPrograms struct {
-	CgroupConnect4Prog *ebpf.Program `ebpf:"cgroup_connect4_prog"`
+	CgroupConnect4Prog *ebpf.Program `ebpf:"kmesh_cgroup_connect4_prog"`
 	ClusterManager     *ebpf.Program `ebpf:"cluster_manager"`
 	FilterChainManager *ebpf.Program `ebpf:"filter_chain_manager"`
 	FilterManager      *ebpf.Program `ebpf:"filter_manager"`

@@ -59,7 +59,7 @@ static inline int sock4_traffic_control(struct bpf_sock_addr *ctx)
 }
 
 SEC("cgroup/connect4")
-int cgroup_connect4_prog(struct bpf_sock_addr *ctx)
+int kmesh_cgroup_connect4_prog(struct bpf_sock_addr *ctx)
 {
     struct kmesh_context kmesh_ctx = {0};
     kmesh_ctx.ctx = ctx;

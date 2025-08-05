@@ -19,7 +19,7 @@ static inline bool is__periodic_report_enable()
 }
 
 SEC("cgroup_skb/ingress")
-int cgroup_skb_ingress_prog(struct __sk_buff *skb)
+int kmesh_cgroup_skb_ingress_prog(struct __sk_buff *skb)
 {
     if (!is_monitoring_enable() || !is__periodic_report_enable()) {
         return SK_PASS;
@@ -43,7 +43,7 @@ int cgroup_skb_ingress_prog(struct __sk_buff *skb)
 }
 
 SEC("cgroup_skb/egress")
-int cgroup_skb_egress_prog(struct __sk_buff *skb)
+int kmesh_cgroup_skb_egress_prog(struct __sk_buff *skb)
 {
     if (!is_monitoring_enable() || !is__periodic_report_enable()) {
         return SK_PASS;

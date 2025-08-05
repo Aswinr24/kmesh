@@ -98,7 +98,7 @@ type KmeshSockopsWorkloadSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshSockopsWorkloadProgramSpecs struct {
-	SockopsProg *ebpf.ProgramSpec `ebpf:"sockops_prog"`
+	SockopsProg *ebpf.ProgramSpec `ebpf:"kmesh_sockops_prog"`
 }
 
 // KmeshSockopsWorkloadMapSpecs contains maps before they are loaded into the kernel.
@@ -215,7 +215,7 @@ type KmeshSockopsWorkloadVariables struct {
 //
 // It can be passed to LoadKmeshSockopsWorkloadObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshSockopsWorkloadPrograms struct {
-	SockopsProg *ebpf.Program `ebpf:"sockops_prog"`
+	SockopsProg *ebpf.Program `ebpf:"kmesh_sockops_prog"`
 }
 
 func (p *KmeshSockopsWorkloadPrograms) Close() error {

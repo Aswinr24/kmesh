@@ -170,7 +170,7 @@ static inline void encode_metadata_org_dst_addr(struct sk_msg_md *msg, __u32 *of
 }
 
 SEC("sk_msg")
-int sendmsg_prog(struct sk_msg_md *msg)
+int kmesh_sendmsg_prog(struct sk_msg_md *msg)
 {
     __u32 off = 0;
     if (msg->family != AF_INET && msg->family != AF_INET6)

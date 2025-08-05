@@ -78,7 +78,7 @@ func (sc *BpfSockOps) Load() error {
 		return err
 	}
 
-	prog := spec.Programs["sockops_prog"]
+	prog := spec.Programs["kmesh_sockops_prog"]
 	sc.Info.Type = prog.Type
 	sc.Info.AttachType = prog.AttachType
 

@@ -82,7 +82,7 @@ type KmeshSendmsgCompatSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type KmeshSendmsgCompatProgramSpecs struct {
-	SendmsgProg *ebpf.ProgramSpec `ebpf:"sendmsg_prog"`
+	SendmsgProg *ebpf.ProgramSpec `ebpf:"kmesh_sendmsg_prog"`
 }
 
 // KmeshSendmsgCompatMapSpecs contains maps before they are loaded into the kernel.
@@ -160,7 +160,7 @@ type KmeshSendmsgCompatVariables struct {
 //
 // It can be passed to LoadKmeshSendmsgCompatObjects or ebpf.CollectionSpec.LoadAndAssign.
 type KmeshSendmsgCompatPrograms struct {
-	SendmsgProg *ebpf.Program `ebpf:"sendmsg_prog"`
+	SendmsgProg *ebpf.Program `ebpf:"kmesh_sendmsg_prog"`
 }
 
 func (p *KmeshSendmsgCompatPrograms) Close() error {

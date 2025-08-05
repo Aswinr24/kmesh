@@ -9,7 +9,7 @@
 // It runs on the host side of the eth NIC, as packets
 // enter the NIC(i.e., into the host ns network)
 SEC("tc_ingress")
-int tc_mark_encrypt(struct __sk_buff *ctx)
+int kmesh_tc_mark_encrypt(struct __sk_buff *ctx)
 {
     struct nodeinfo *nodeinfo;
     struct tc_info info = {0};

@@ -150,7 +150,7 @@ static inline void enable_encoding_metadata(struct bpf_sock_ops *skops)
 }
 
 SEC("sockops")
-int sockops_prog(struct bpf_sock_ops *skops)
+int kmesh_sockops_prog(struct bpf_sock_ops *skops)
 {
     if (skops->family != AF_INET && skops->family != AF_INET6)
         return 0;

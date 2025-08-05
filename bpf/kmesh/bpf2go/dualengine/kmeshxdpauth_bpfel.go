@@ -86,8 +86,8 @@ type KmeshXDPAuthSpecs struct {
 type KmeshXDPAuthProgramSpecs struct {
 	PoliciesCheck          *ebpf.ProgramSpec `ebpf:"policies_check"`
 	PolicyCheck            *ebpf.ProgramSpec `ebpf:"policy_check"`
-	XdpAuthz               *ebpf.ProgramSpec `ebpf:"xdp_authz"`
-	XdpShutdownInUserspace *ebpf.ProgramSpec `ebpf:"xdp_shutdown_in_userspace"`
+	XdpAuthz               *ebpf.ProgramSpec `ebpf:"kmesh_xdp_authz"`
+	XdpShutdownInUserspace *ebpf.ProgramSpec `ebpf:"kmesh_xdp_shutdown_in_userspace"`
 }
 
 // KmeshXDPAuthMapSpecs contains maps before they are loaded into the kernel.
@@ -202,8 +202,8 @@ type KmeshXDPAuthVariables struct {
 type KmeshXDPAuthPrograms struct {
 	PoliciesCheck          *ebpf.Program `ebpf:"policies_check"`
 	PolicyCheck            *ebpf.Program `ebpf:"policy_check"`
-	XdpAuthz               *ebpf.Program `ebpf:"xdp_authz"`
-	XdpShutdownInUserspace *ebpf.Program `ebpf:"xdp_shutdown_in_userspace"`
+	XdpAuthz               *ebpf.Program `ebpf:"kmesh_xdp_authz"`
+	XdpShutdownInUserspace *ebpf.Program `ebpf:"kmesh_xdp_shutdown_in_userspace"`
 }
 
 func (p *KmeshXDPAuthPrograms) Close() error {

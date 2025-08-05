@@ -5,7 +5,7 @@
 #include <linux/if_ether.h>
 #include <netinet/tcp.h>
 
-#include "general/tc_mark_decrypt.c"
+#include "general/kmesh_tc_mark_decrypt.c"
 
 struct {
     __uint(type, BPF_MAP_TYPE_PROG_ARRAY);
@@ -15,7 +15,7 @@ struct {
 } entry_call_map SEC(".maps") = {
     .values =
         {
-            [0] = &tc_mark_decrypt,
+            [0] = &kmesh_tc_mark_decrypt,
         },
 };
 
@@ -52,13 +52,13 @@ const struct tcphdr l4 = {
 };
 const char body[20] = "Should not change!!";
 
-PKTGEN("tc", "tc_mark_decrypt")
+PKTGEN("tc", "kmesh_tc_mark_decrypt")
 int test1_pktgen(struct __sk_buff *ctx)
 {
     return build_tc_packet(ctx, &l2, &l3, &l4, body, (uint)sizeof(body));
 }
 
-JUMP("tc", "tc_mark_decrypt")
+JUMP("tc", "kmesh_tc_mark_decrypt")
 int test1_jump(struct __sk_buff *ctx)
 {
     // build context
@@ -72,7 +72,7 @@ int test1_jump(struct __sk_buff *ctx)
     return TEST_ERROR;
 }
 
-CHECK("tc", "tc_mark_decrypt")
+CHECK("tc", "kmesh_tc_mark_decrypt")
 int test1_check(struct __sk_buff *ctx)
 {
     const __u32 expected_status_code = TC_ACT_OK;

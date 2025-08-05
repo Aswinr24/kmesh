@@ -96,7 +96,7 @@ func (sm *BpfSendMsgWorkload) loadKmeshSendmsgObjects() (*ebpf.CollectionSpec, e
 	// 3) pin new sk_msg prog
 	// 4) attach new sk_msg prog(in SendMsg.Attach): Replace the old sk_msg prog
 	if restart.GetStartType() == restart.Restart {
-		pinPath := filepath.Join(sm.Info.BpfFsPath, "sendmsg_prog")
+		pinPath := filepath.Join(sm.Info.BpfFsPath, "kmesh_sendmsg_prog")
 		oldSkMsg, err := ebpf.LoadPinnedProgram(pinPath, nil)
 		if err != nil {
 			log.Errorf("LoadPinnedProgram failed: %v", err)
@@ -122,7 +122,7 @@ func (sm *BpfSendMsgWorkload) LoadSendMsg() error {
 		return err
 	}
 
-	prog := spec.Programs["sendmsg_prog"]
+	prog := spec.Programs["kmesh_sendmsg_prog"]
 	sm.Info.Type = prog.Type
 	sm.Info.AttachType = prog.AttachType
 	return nil

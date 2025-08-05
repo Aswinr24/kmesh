@@ -96,7 +96,7 @@ func (so *BpfSockOpsWorkload) LoadSockOps() error {
 		return err
 	}
 
-	prog := spec.Programs["sockops_prog"]
+	prog := spec.Programs["kmesh_sockops_prog"]
 	so.Info.Type = prog.Type
 	so.Info.AttachType = prog.AttachType
 
@@ -110,7 +110,7 @@ func (so *BpfSockOpsWorkload) Attach() error {
 		Attach:  so.Info.AttachType,
 		Program: so.KmeshSockopsWorkloadObjects.SockopsProg,
 	}
-	pinPath := filepath.Join(so.Info.BpfFsPath, "cgroup_sockops_prog")
+	pinPath := filepath.Join(so.Info.BpfFsPath, "kmesh_cgroup_sockops_prog")
 
 	if restart.GetStartType() == restart.Restart {
 		if so.Link, err = utils.BpfProgUpdate(pinPath, cgopt); err != nil {
